@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KATRE PRODUCTION | Sinematik Video Prodüksiyon &amp; Canlı Yayın</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        katre: {
+                            black: '#09090b',
+                            dark: '#111115',
+                            card: '#16161b',
+                            gold: '#d4af37',
+                            goldLight: '#f3d27a',
+                            goldDark: '#9b7b1b'
+                        }
+                    },
+                    fontFamily: {
+                        cinzel: ['Cinzel', 'serif'],
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* Temel koyu tema ve yatay taşma koruması */
+        html, body {
+            background-color: #09090b;
+            color: #e4e4e7;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            max-width: 100%;
+        }
+
+        /* E-posta taşmasını kesin olarak engelleyen kurallar */
+        .email-safe {
+            min-width: 0;
+            max-width: 100%;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+            font-size: clamp(0.8rem, 3.6vw, 1rem);
+            line-height: 1.35;
+        }
+
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #f7df94 0%, #d4af37 52%, #9e7c19 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .gold-divider {
+            height: 1px;
+            background: linear-gradient(90deg, rgba(212,175,55,0) 0%, rgba(212,175,55,0.65) 50%, rgba(212,175,55,0) 100%);
+        }
+
+        .navbar-glass {
+            background: rgba(9, 9, 11, 0.86);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.16);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #d4af37 0%, #f3d27a 50%, #b58d1b 100%);
+            background-size: 200% auto;
+            transition: all 0.35s ease;
+        }
+        .btn-gold:hover {
+            background-position: right center;
+            box-shadow: 0 0 26px rgba(212, 175, 55, 0.38);
+            transform: translateY(-1px);
+        }
+
+        .cinematic-card {
+            background: linear-gradient(180deg, rgba(24,24,30,0.96) 0%, rgba(15,15,19,0.98) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.18);
+            transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+        .cinematic-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(212, 175, 55, 0.62);
+            box-shadow: 0 18px 40px -16px rgba(212, 175, 55, 0.25);
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, #d4af37, #f3d27a);
+            color: #09090b;
+            border-color: #f3d27a;
+            font-weight: 600;
+        }
+
+        /* Altın ışık huzmeleri */
+        .light-beam {
+            position: absolute;
+            width: 34rem;
+            height: 140%;
+            top: -20%;
+            background: linear-gradient(90deg, transparent, rgba(212,175,55,0.08), transparent);
+            filter: blur(28px);
+            pointer-events: none;
+        }
+        .beam-1 { left: 12%; transform: rotate(-18deg); }
+        .beam-2 { right: 10%; transform: rotate(16deg); opacity: 0.7; }
+
+        /* Scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Diyafram yavaş dönüş */
+        @keyframes slowSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .aperture-ring {
+            transform-origin: center;
+            animation: slowSpin 42s linear infinite;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-katre-gold selection:text-katre-black">
+
+    <!-- ÜST MENÜ -->
+    <header class="fixed top-0 left-0 right-0 z-50 navbar-glass">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 min-w-0">
+                <a href="#hero" class="flex flex-col leading-none min-w-0 group">
+                    <span class="font-cinzel text-xl sm:text-3xl font-bold tracking-[0.2em] text-gold-gradient truncate">KATRE</span>
+                    <span class="text-[9px] sm:text-[10px] tracking-[0.38em] text-zinc-400 uppercase mt-1 group-hover:text-katre-goldLight transition-colors">PRODUCTION</span>
+                </a>
+
+                <nav class="hidden md:flex items-center gap-7">
+                    <a href="#hizmetler" class="text-sm text-zinc-300 hover:text-katre-goldLight transition-colors">Hizmetler</a>
+                    <a href="#portfolyo" class="text-sm text-zinc-300 hover:text-katre-goldLight transition-colors">Portfolyo</a>
+                    <a href="#surec" class="text-sm text-zinc-300 hover:text-katre-goldLight transition-colors">Süreç</a>
+                    <a href="#iletisim" class="text-sm text-zinc-300 hover:text-katre-goldLight transition-colors">İletişim</a>
+                    <a href="#iletisim" class="btn-gold text-katre-black text-sm font-semibold px-5 py-2.5 rounded-full">Teklif Al</a>
+                </nav>
+
+                <button id="mobile-menu-btn" type="button" aria-label="Menüyü Aç" aria-expanded="false"
+                    class="md:hidden shrink-0 w-11 h-11 rounded-xl border border-katre-gold/35 text-katre-gold flex items-center justify-center hover:bg-katre-gold/10 transition-colors">
+                    <i id="mobile-menu-icon" class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-katre-dark/98 border-b border-katre-gold/20 px-4 pt-2 pb-6 space-y-2">
+            <a href="#hizmetler" class="mobile-link block py-3 px-3 rounded-xl text-zinc-200 hover:text-katre-gold hover:bg-white/5">Hizmetler</a>
+            <a href="#portfolyo" class="mobile-link block py-3 px-3 rounded-xl text-zinc-200 hover:text-katre-gold hover:bg-white/5">Portfolyo</a>
+            <a href="#surec" class="mobile-link block py-3 px-3 rounded-xl text-zinc-200 hover:text-katre-gold hover:bg-white/5">Süreç</a>
+            <a href="#iletisim" class="mobile-link block py-3 px-3 rounded-xl text-zinc-200 hover:text-katre-gold hover:bg-white/5">İletişim</a>
+            <a href="#iletisim" class="mobile-link block text-center btn-gold text-katre-black font-semibold py-3 rounded-full mt-2">Teklif Al</a>
+        </div>
+    </header>
+
+    <!-- HERO ALANI -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center pt-24 pb-16 overflow-hidden bg-katre-black">
+        <div class="light-beam beam-1"></div>
+        <div class="light-beam beam-2"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.16)_0%,rgba(9,9,11,0.92)_60%,#09090b_100%)] pointer-events-none"></div>
+        <canvas id="hero-particles" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <!-- Sol Metin -->
+            <div class="lg:col-span-7 text-center lg:text-left min-w-0">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-katre-gold/35 bg-katre-gold/10 text-katre-goldLight text-xs tracking-[0.2em] uppercase mb-6">
+                    <span class="w-2 h-2 rounded-full bg-katre-gold animate-pulse"></span>
+                    Canlı Yayın &amp; Sinematik Prodüksiyon
+                </div>
+
+                <h1 class="font-cinzel text-3xl sm:text-5xl xl:text-6xl font-bold leading-tight text-white">
+                    Her Karede <span class="text-gold-gradient block sm:inline">Prestij ve Netlik</span>
+                </h1>
+
+                <p class="mt-6 text-zinc-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                    KATRE PRODUCTION; profesyonel bakış açısıyla müşteri memnuniyetini merkeze alarak canlı yayın, reji, spor organizasyonu, stüdyo röportaj ve mekan filmlerini hızlı ve kusursuz teslim eder.
+                </p>
+
+                <div class="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                    <a href="#portfolyo" class="btn-gold w-full sm:w-auto text-katre-black font-semibold px-8 py-3.5 rounded-full inline-flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-film text-sm"></i>
+                        Portfolyoyu İncele
+                    </a>
+                    <a href="https://wa.me/905425994774" target="_blank" rel="noopener noreferrer"
+                        class="w-full sm:w-auto border border-katre-gold/50 hover:border-katre-gold hover:bg-katre-gold/10 text-katre-goldLight font-medium px-8 py-3.5 rounded-full inline-flex items-center justify-center gap-2 transition-all">
+                        <i class="fa-brands fa-whatsapp text-lg text-emerald-400"></i>
+                        Hızlı WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <!-- Sağ SVG Kamera Diyafram & Lens -->
+            <div class="lg:col-span-5 flex items-center justify-center">
+                <div class="relative w-64 h-64 sm:w-80 sm:h-80 flex items-center justify-center">
+                    <div class="absolute inset-0 rounded-full bg-katre-gold/15 blur-3xl"></div>
+                    <svg viewBox="0 0 320 320" class="w-full h-full relative z-10 drop-shadow-[0_0_28px_rgba(212,175,55,0.28)]" role="img" aria-label="Kamera diyafram ve altın lens grafiği">
+                        <defs>
+                            <radialGradient id="lensGlass" cx="40%" cy="35%" r="65%">
+                                <stop offset="0%" stop-color="#f3d27a" stop-opacity="0.35"/>
+                                <stop offset="45%" stop-color="#1b1912" stop-opacity="0.92"/>
+                                <stop offset="100%" stop-color="#09090b" stop-opacity="1"/>
+                            </radialGradient>
+                            <linearGradient id="goldStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#f7df94"/>
+                                <stop offset="50%" stop-color="#d4af37"/>
+                                <stop offset="100%" stop-color="#8c6d14"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Dış çerçeve -->
+                        <circle cx="160" cy="160" r="148" fill="none" stroke="url(#goldStroke)" stroke-width="1.5" stroke-dasharray="10 6" class="aperture-ring"/>
+                        <circle cx="160" cy="160" r="128" fill="#111115" stroke="rgba(212,175,55,0.45)" stroke-width="2"/>
+                        <!-- Diyafram yaprakları -->
+                        <g fill="rgba(212,175,55,0.12)" stroke="url(#goldStroke)" stroke-width="1.4">
+                            <polygon points="160,44 248,92 204,132 160,104"/>
+                            <polygon points="262,108 274,206 218,188 212,138"/>
+                            <polygon points="268,224 192,282 174,228 218,196"/>
+                            <polygon points="172,284 78,256 116,214 166,228"/>
+                            <polygon points="64,238 48,142 104,162 112,210"/>
+                            <polygon points="54,124 134,54 152,106 106,154"/>
+                        </g>
+                        <!-- Cam odak halkası -->
+                        <circle cx="160" cy="160" r="68" fill="url(#lensGlass)" stroke="url(#goldStroke)" stroke-width="2.5"/>
+                        <circle cx="160" cy="160" r="36" fill="#09090b" stroke="rgba(243,210,122,0.55)" stroke-width="1.2"/>
+                        <ellipse cx="136" cy="134" rx="22" ry="11" transform="rotate(-28 136 134)" fill="rgba(255,255,255,0.22)"/>
+                        <text x="160" y="165" text-anchor="middle" fill="#f3d27a" font-family="Cinzel, serif" font-size="14" letter-spacing="3">KATRE</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GÜVEN ŞERİDİ -->
+    <div class="gold-divider"></div>
+    <section class="bg-katre-dark py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+            <div class="p-3 rounded-xl bg-white/[0.02] border border-katre-gold/15">
+                <div class="font-cinzel text-xl sm:text-2xl font-bold text-gold-gradient">4K / 60fps</div>
+                <div class="text-xs text-zinc-400 mt-1">Sinematik Kayıt</div>
+            </div>
+            <div class="p-3 rounded-xl bg-white/[0.02] border border-katre-gold/15">
+                <div class="font-cinzel text-xl sm:text-2xl font-bold text-gold-gradient">Çoklu Reji</div>
+                <div class="text-xs text-zinc-400 mt-1">Canlı Yayın &amp; Ses</div>
+            </div>
+            <div class="p-3 rounded-xl bg-white/[0.02] border border-katre-gold/15">
+                <div class="font-cinzel text-xl sm:text-2xl font-bold text-gold-gradient">Hızlı Kurgu</div>
+                <div class="text-xs text-zinc-400 mt-1">Zamanında Teslim</div>
+            </div>
+            <div class="p-3 rounded-xl bg-white/[0.02] border border-katre-gold/15">
+                <div class="font-cinzel text-xl sm:text-2xl font-bold text-gold-gradient">%100 Odak</div>
+                <div class="text-xs text-zinc-400 mt-1">Müşteri Memnuniyeti</div>
+            </div>
+        </div>
+    </section>
+    <div class="gold-divider"></div>
+
+    <!-- HİZMETLER -->
+    <section id="hizmetler" class="py-20 sm:py-28 bg-katre-black">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <span class="text-katre-gold text-xs tracking-[0.25em] uppercase font-semibold">Prodüksiyon Çözümleri</span>
+                <h2 class="font-cinzel text-3xl sm:text-4xl font-bold text-white mt-3">Hizmetlerimiz</h2>
+                <div class="w-20 h-0.5 bg-gradient-to-r from-transparent via-katre-gold to-transparent mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+                <!-- 1. Canlı Yayın & Reji -->
+                <article class="cinematic-card rounded-2xl p-7 reveal">
+                    <div class="w-14 h-14 rounded-2xl bg-katre-gold/10 border border-katre-gold/35 flex items-center justify-center mb-5">
+                        <svg viewBox="0 0 36 36" class="w-8 h-8" fill="none" stroke="#f3d27a" stroke-width="1.8">
+                            <rect x="4" y="8" width="28" height="18" rx="3"/>
+                            <path d="M12 30h12M18 26v4"/>
+                            <circle cx="26" cy="14" r="2.2" fill="#d4af37"/>
+                            <path d="M9 17h9M9 21h5"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-cinzel text-xl font-semibold text-white">Canlı Yayın &amp; Reji</h3>
+                    <p class="text-zinc-400 text-sm mt-2.5 leading-relaxed">
+                        Çok kameralı mobil reji masası, dijital ses mikseri, KJ/grafik entegrasyonu ve YouTube/Instagram/özel platformlara kesintisiz canlı yayın altyapısı.
+                    </p>
+                </article>
+
+                <!-- 2. Spor & Etkinlik Çekimi -->
+                <article class="cinematic-card rounded-2xl p-7 reveal">
+                    <div class="w-14 h-14 rounded-2xl bg-katre-gold/10 border border-katre-gold/35 flex items-center justify-center mb-5">
+                        <svg viewBox="0 0 36 36" class="w-8 h-8" fill="none" stroke="#f3d27a" stroke-width="1.8">
+                            <circle cx="18" cy="18" r="12"/>
+                            <path d="M6 18h24M18 6v24M9.5 9.5c5 5 12 12 17 17M26.5 9.5c-5 5-12 12-17 17"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-cinzel text-xl font-semibold text-white">Spor &amp; Etkinlik Çekimi</h3>
+                    <p class="text-zinc-400 text-sm mt-2.5 leading-relaxed">
+                        Arena maçları, turnuvalar, lansmanlar ve sahne organizasyonları için yüksek hızlı hareket takibi, skor/anons uyumu ve dinamik özet kurguları.
+                    </p>
+                </article>
+
+                <!-- 3. Stüdyo & Röportaj -->
+                <article class="cinematic-card rounded-2xl p-7 reveal">
+                    <div class="w-14 h-14 rounded-2xl bg-katre-gold/10 border border-katre-gold/35 flex items-center justify-center mb-5">
+                        <svg viewBox="0 0 36 36" class="w-8 h-8" fill="none" stroke="#f3d27a" stroke-width="1.8">
+                            <rect x="13" y="5" width="10" height="17" rx="5"/>
+                            <path d="M8 17a10 10 0 0 0 20 0M18 27v4M12 31h12"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-cinzel text-xl font-semibold text-white">Stüdyo &amp; Röportaj</h3>
+                    <p class="text-zinc-400 text-sm mt-2.5 leading-relaxed">
+                        Sinematik ışık düzeni, çoklu kamera açısı ve temiz yaka/referans ses kaydıyla söyleşi, podcast, yönetici röportajı ve program prodüksiyonları.
+                    </p>
+                </article>
+
+                <!-- 4. Mekan & Tanıtım Filmleri -->
+                <article class="cinematic-card rounded-2xl p-7 reveal">
+                    <div class="w-14 h-14 rounded-2xl bg-katre-gold/10 border border-katre-gold/35 flex items-center justify-center mb-5">
+                        <svg viewBox="0 0 36 36" class="w-8 h-8" fill="none" stroke="#f3d27a" stroke-width="1.8">
+                            <path d="M5 12h18l7-4v20l-7-4H5z"/>
+                            <circle cx="14" cy="18" r="3"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-cinzel text-xl font-semibold text-white">Mekan &amp; Tanıtım Filmleri</h3>
+                    <p class="text-zinc-400 text-sm mt-2.5 leading-relaxed">
+                        Marina, sahil, otel, restoran ve kurumsal tesisler için atmosferi öne çıkaran dış/iç çekim filmleri, renk düzenleme ve sosyal medya uyarlamaları.
+                    </p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <div class="gold-divider"></div>
+
+    <!-- PORTFOLYO GALERİSİ -->
+    <section id="portfolyo" class="py-20 sm:py-28 bg-katre-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+                <span class="text-katre-gold text-xs tracking-[0.25em] uppercase font-semibold">Seçki</span>
+                <h2 class="font-cinzel text-3xl sm:text-4xl font-bold text-white mt-3">Portfolyo Galerisi</h2>
+                <div class="w-20 h-0.5 bg-gradient-to-r from-transparent via-katre-gold to-transparent mx-auto mt-4"></div>
+            </div>
+
+            <!-- Filtre Butonları -->
+            <div id="portfolio-filters" class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12">
+                <button type="button" data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm border border-katre-gold/35 text-zinc-200 transition-all">Tümü</button>
+                <button type="button" data-filter="reji" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm border border-katre-gold/35 text-zinc-200 transition-all">Reji &amp; Canlı Yayın</button>
+                <button type="button" data-filter="roportaj" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm border border-katre-gold/35 text-zinc-200 transition-all">Röportaj</button>
+                <button type="button" data-filter="etkinlik" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm border border-katre-gold/35 text-zinc-200 transition-all">Etkinlik</button>
+                <button type="button" data-filter="mekan" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm border border-katre-gold/35 text-zinc-200 transition-all">Mekan</button>
+            </div>
+
+            <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"></div>
+        </div>
+    </section>
+
+    <div class="gold-divider"></div>
+
+    <!-- SÜREÇ (4 ADIM) & MÜŞTERİ YORUMLARI -->
+    <section id="surec" class="py-20 sm:py-28 bg-katre-black">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <span class="text-katre-gold text-xs tracking-[0.25em] uppercase font-semibold">Çalışma Modeli</span>
+                <h2 class="font-cinzel text-3xl sm:text-4xl font-bold text-white mt-3">4 Adımda Prodüksiyon</h2>
+                <div class="w-20 h-0.5 bg-gradient-to-r from-transparent via-katre-gold to-transparent mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+                <div class="cinematic-card rounded-2xl p-6 reveal">
+                    <span class="font-cinzel text-3xl font-bold text-gold-gradient">01</span>
+                    <h3 class="font-cinzel text-lg font-semibold text-white mt-3">Keşif &amp; Brief</h3>
+                    <p class="text-zinc-400 text-sm mt-2">Hedef, yayın formatı, tarih ve mekan detaylarını netleştiriyoruz.</p>
+                </div>
+                <div class="cinematic-card rounded-2xl p-6 reveal">
+                    <span class="font-cinzel text-3xl font-bold text-gold-gradient">02</span>
+                    <h3 class="font-cinzel text-lg font-semibold text-white mt-3">Reji &amp; Planlama</h3>
+                    <p class="text-zinc-400 text-sm mt-2">Kamera açıları, ses mikseri, ışık ve yayın akışını hazırlıyoruz.</p>
+                </div>
+                <div class="cinematic-card rounded-2xl p-6 reveal">
+                    <span class="font-cinzel text-3xl font-bold text-gold-gradient">03</span>
+                    <h3 class="font-cinzel text-lg font-semibold text-white mt-3">Çekim &amp; Canlı Yayın</h3>
+                    <p class="text-zinc-400 text-sm mt-2">Sahada kesintisiz reji yönetimi ve sinematik kayıt alıyoruz.</p>
+                </div>
+                <div class="cinematic-card rounded-2xl p-6 reveal">
+                    <span class="font-cinzel text-3xl font-bold text-gold-gradient">04</span>
+                    <h3 class="font-cinzel text-lg font-semibold text-white mt-3">Kurgu &amp; Teslim</h3>
+                    <p class="text-zinc-400 text-sm mt-2">Color grading, ses master ve yayın formatlarıyla hızlı teslim ediyoruz.</p>
+                </div>
+            </div>
+
+            <!-- Müşteri Yorumları -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <blockquote class="cinematic-card rounded-2xl p-6 reveal">
+                    <div class="text-katre-gold text-xs mb-3"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p class="text-zinc-300 text-sm leading-relaxed">“Canlı yayın rejisinde sıfır kopma ve çok temiz ses aldık. Ekip sahada son derece organizeydi.”</p>
+                    <footer class="mt-4 text-xs text-katre-goldLight font-medium">— Organizasyon Koordinatörü</footer>
+                </blockquote>
+                <blockquote class="cinematic-card rounded-2xl p-6 reveal">
+                    <div class="text-katre-gold text-xs mb-3"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p class="text-zinc-300 text-sm leading-relaxed">“Röportaj serimizin ışık ve renk tonları tam istediğimiz gibi çıktı. Teslim süresi de çok hızlıydı.”</p>
+                    <footer class="mt-4 text-xs text-katre-goldLight font-medium">— Program Yapımcısı</footer>
+                </blockquote>
+                <blockquote class="cinematic-card rounded-2xl p-6 reveal">
+                    <div class="text-katre-gold text-xs mb-3"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p class="text-zinc-300 text-sm leading-relaxed">“Mekan tanıtım filmimiz sayesinde sosyal medyada geri dönüşlerimiz gözle görülür şekilde arttı.”</p>
+                    <footer class="mt-4 text-xs text-katre-goldLight font-medium">— Marka Yöneticisi</footer>
+                </blockquote>
+            </div>
+        </div>
+    </section>
+
+    <div class="gold-divider"></div>
+
+    <!-- İLETİŞİM & TEKLİF FORMU -->
+    <section id="iletisim" class="py-20 sm:py-28 bg-katre-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <span class="text-katre-gold text-xs tracking-[0.25em] uppercase font-semibold">Doğrudan Bağlantı</span>
+                <h2 class="font-cinzel text-3xl sm:text-4xl font-bold text-white mt-3">İletişim &amp; Teklif</h2>
+                <div class="w-20 h-0.5 bg-gradient-to-r from-transparent via-katre-gold to-transparent mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- İletişim Kartı -->
+                <div class="lg:col-span-5 cinematic-card rounded-2xl p-6 sm:p-8 space-y-6 min-w-0">
+                    <h3 class="font-cinzel text-xl font-semibold text-white">İletişim Bilgileri</h3>
+
+                    <!-- E-posta (Taşma Korumalı + Kopyala + Mailto) -->
+                    <div class="p-4 rounded-xl bg-katre-black/70 border border-katre-gold/20 min-w-0">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-10 h-10 shrink-0 rounded-lg bg-katre-gold/15 border border-katre-gold/35 flex items-center justify-center text-katre-gold">
+                                <i class="fa-regular fa-envelope"></i>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <div class="text-[11px] uppercase tracking-wider text-zinc-400">E-Posta</div>
+                                <a href="mailto:Katreproduksiyon@gmail.com" class="email-safe block font-medium text-white hover:text-katre-goldLight transition-colors">
+                                    Katreproduksiyon@gmail.com
+                                </a>
+                            </div>
+                        </div>
+                        <div class="mt-3 flex flex-wrap gap-2">
+                            <button type="button" id="copy-email-btn"
+                                class="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-katre-gold/15 border border-katre-gold/40 text-katre-goldLight hover:bg-katre-gold hover:text-katre-black transition-colors">
+                                <i class="fa-regular fa-copy mr-1"></i>Kopyala
+                            </button>
+                            <a href="mailto:Katreproduksiyon@gmail.com"
+                                class="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-white/5 border border-white/15 text-zinc-200 hover:border-katre-gold/50 transition-colors">
+                                Mail Gönder
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Telefon / WhatsApp 1 -->
+                    <div class="p-4 rounded-xl bg-katre-black/70 border border-katre-gold/20">
+                        <div class="text-[11px] uppercase tracking-wider text-zinc-400">Telefon / WhatsApp 1</div>
+                        <div class="font-semibold text-white text-base mt-1">0542 599 47 74</div>
+                        <div class="mt-3 flex flex-wrap gap-2">
+                            <a href="tel:+905425994774" class="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-white/10 text-white hover:bg-katre-gold hover:text-katre-black transition-colors">
+                                <i class="fa-solid fa-phone mr-1"></i>Ara
+                            </a>
+                            <a href="https://wa.me/905425994774" target="_blank" rel="noopener noreferrer"
+                                class="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 hover:bg-emerald-500/25 transition-colors">
+                                <i class="fa-brands fa-whatsapp mr-1"></i>WhatsApp
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Telefon / WhatsApp 2 -->
+                    <div class="p-4 rounded-xl bg-katre-black/70 border border-katre-gold/20">
+                        <div class="text-[11px] uppercase tracking-wider text-zinc-400">Telefon / WhatsApp 2</div>
+                        <div class="font-semibold text-white text-base mt-1">0532 524 69 71</div>
+                        <div class="mt-3 flex flex-wrap gap-2">
+                            <a href="tel:+905325246971" class="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-white/10 text-white hover:bg-katre-gold hover:text-katre-black transition-colors">
+                                <i class="fa-solid fa-phone mr-1"></i>Ara
+                            </a>
+                            <a href="https://wa.me/905325246971" target="_blank" rel="noopener noreferrer"
+                                class="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 hover:bg-emerald-500/25 transition-colors">
+                                <i class="fa-brands fa-whatsapp mr-1"></i>WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Teklif Formu -->
+                <div class="lg:col-span-7 cinematic-card rounded-2xl p-6 sm:p-8 min-w-0">
+                    <form id="offer-form" class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="offer-name" class="block text-xs uppercase tracking-wider text-zinc-300 mb-2">Ad Soyad *</label>
+                                <input id="offer-name" type="text" required placeholder="Adınız Soyadınız"
+                                    class="w-full rounded-xl bg-katre-black/80 border border-zinc-700 focus:border-katre-gold px-4 py-3 text-sm text-white outline-none">
+                            </div>
+                            <div>
+                                <label for="offer-phone" class="block text-xs uppercase tracking-wider text-zinc-300 mb-2">Telefon *</label>
+                                <input id="offer-phone" type="tel" required placeholder="05XX XXX XX XX"
+                                    class="w-full rounded-xl bg-katre-black/80 border border-zinc-700 focus:border-katre-gold px-4 py-3 text-sm text-white outline-none">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="offer-type" class="block text-xs uppercase tracking-wider text-zinc-300 mb-2">Proje Türü</label>
+                            <select id="offer-type" class="w-full rounded-xl bg-katre-black/80 border border-zinc-700 focus:border-katre-gold px-4 py-3 text-sm text-white outline-none">
+                                <option value="Canlı Yayın & Reji">Canlı Yayın &amp; Reji</option>
+                                <option value="Spor & Etkinlik Çekimi">Spor &amp; Etkinlik Çekimi</option>
+                                <option value="Stüdyo & Röportaj">Stüdyo &amp; Röportaj</option>
+                                <option value="Mekan & Tanıtım Filmleri">Mekan &amp; Tanıtım Filmleri</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="offer-message" class="block text-xs uppercase tracking-wider text-zinc-300 mb-2">Mesaj *</label>
+                            <textarea id="offer-message" rows="4" required placeholder="Tarih, konum, kamera sayısı ve beklentilerinizi yazın..."
+                                class="w-full rounded-xl bg-katre-black/80 border border-zinc-700 focus:border-katre-gold px-4 py-3 text-sm text-white outline-none resize-none"></textarea>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <button type="submit" class="btn-gold flex-1 text-katre-black font-semibold py-3.5 px-6 rounded-full">
+                                <i class="fa-solid fa-file-lines mr-2"></i>Özet Oluştur &amp; Kopyala
+                            </button>
+                            <a id="offer-wa-link" href="https://wa.me/905425994774" target="_blank" rel="noopener noreferrer"
+                                class="px-6 py-3.5 rounded-full border border-emerald-400/50 bg-emerald-500/15 text-emerald-300 font-medium text-center hover:bg-emerald-500/25 transition-colors">
+                                <i class="fa-brands fa-whatsapp mr-1.5"></i>WhatsApp'ta Gönder
+                            </a>
+                        </div>
+                    </form>
+
+                    <div id="offer-summary-box" class="hidden mt-6 p-4 rounded-xl bg-katre-black/90 border border-katre-gold/40">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="text-xs uppercase tracking-wider text-katre-goldLight font-semibold">Teklif Özeti</span>
+                            <button type="button" id="copy-summary-btn" class="text-xs text-katre-gold hover:underline">Tekrar Kopyala</button>
+                        </div>
+                        <pre id="offer-summary-text" class="text-xs sm:text-sm text-zinc-200 whitespace-pre-wrap break-words font-sans"></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-katre-black border-t border-katre-gold/20 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="text-sm text-zinc-400 text-center sm:text-left">
+                &copy; 2026 <span class="text-katre-goldLight font-medium">KATRE PRODUCTION</span>. Tüm hakları saklıdır.
+            </div>
+            <a href="https://www.instagram.com/katre_production/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+                class="w-10 h-10 rounded-full border border-katre-gold/35 flex items-center justify-center text-katre-gold hover:bg-katre-gold hover:text-katre-black transition-all">
+                <i class="fa-brands fa-instagram text-lg"></i>
+            </a>
+        </div>
+    </footer>
+
+    <!-- PORTFOLYO DETAY MODALI -->
+    <div id="portfolio-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-katre-card border border-katre-gold/45 rounded-2xl max-w-2xl w-full overflow-hidden relative">
+            <button id="close-portfolio-modal" type="button" aria-label="Kapat"
+                class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-black/70 border border-katre-gold/40 text-katre-gold flex items-center justify-center hover:bg-katre-gold hover:text-katre-black">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="modal-poster-wrap" class="w-full bg-katre-black"></div>
+            <div class="p-6 sm:p-8">
+                <span id="modal-badge" class="inline-block px-3 py-1 rounded-full text-xs bg-katre-gold/15 border border-katre-gold/35 text-katre-goldLight"></span>
+                <h3 id="modal-project-title" class="font-cinzel text-2xl font-bold text-white mt-3"></h3>
+                <p id="modal-project-desc" class="text-zinc-300 text-sm sm:text-base mt-3 leading-relaxed"></p>
+                <div class="mt-6 flex justify-end">
+                    <a href="#iletisim" id="modal-offer-btn" class="btn-gold text-katre-black text-sm font-semibold px-6 py-2.5 rounded-full">Bu Proje İçin Teklif Al</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BİLDİRİM TOAST -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-katre-card border border-katre-gold text-katre-goldLight text-sm shadow-xl"></div>
+
+    <script>
+        // Toast yardımcı fonksiyonu
+        const toastEl = document.getElementById('toast');
+        let toastTimer = null;
+        function showToast(msg) {
+            toastEl.textContent = msg;
+            toastEl.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toastEl.classList.add('hidden'), 2800);
+        }
+
+        // Güvenli pano kopyalama (iframe uyumlu)
+        function copyToClipboard(text, successMsg) {
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                showToast(successMsg);
+            } catch (err) {
+                showToast('Kopyalama sırasında bir hata oluştu.');
+            }
+        }
+
+        // Mobil Menü
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('mobile-menu-icon');
+        menuBtn.addEventListener('click', () => {
+            const isOpen = !mobileMenu.classList.contains('hidden');
+            mobileMenu.classList.toggle('hidden');
+            menuBtn.setAttribute('aria-expanded', String(!isOpen));
+            menuIcon.className = isOpen ? 'fa-solid fa-bars text-lg' : 'fa-solid fa-xmark text-lg';
+        });
+        document.querySelectorAll('.mobile-link').forEach(a => {
+            a.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuBtn.setAttribute('aria-expanded', 'false');
+                menuIcon.className = 'fa-solid fa-bars text-lg';
+            });
+        });
+
+        // Portfolyo Verileri & SVG Poster Üretici
+        const portfolioItems = [
+            {
+                id: 'reji-1',
+                category: 'reji',
+                label: 'Reji & Canlı Yayın',
+                title: 'Mobil Reji & Ses Mikseri Kurulumu',
+                short: 'Çok kameralı canlı akış, dijital mikser ve yayın kontrolü.',
+                desc: 'Etkinlik alanında kurulan reji masası ile birden fazla kamera açısı, grafik bindirme ve dengeli ses miksi tek merkezden yönetilir.',
+                theme: ['#2b2108', '#d4af37', 'LIVE REJİ']
+            },
+            {
+                id: 'roportaj-1',
+                category: 'roportaj',
+                label: 'Röportaj',
+                title: 'Deniz Manzaralı Stüdyo Söyleşisi',
+                short: 'Doğal ışık dengesi ve çoklu kamera ile konuk çekimi.',
+                desc: 'Geniş cepheli mekanlarda yumuşak ana ışık, arka ayrım ve temiz ses kaydıyla hazırlanan özel röportaj prodüksiyonu.',
+                theme: ['#121a24', '#f3d27a', 'RÖPORTAJ']
+            },
+            {
+                id: 'etkinlik-1',
+                category: 'etkinlik',
+                label: 'Etkinlik',
+                title: 'Arena Spor & Maç Yayını',
+                short: 'Yüksek tempolu salon çekimi ve skorboard entegrasyonu.',
+                desc: 'Tribün atmosferini, kritik anları ve saha içi hareketleri akıcı kamera geçişleriyle yakalayan spor prodüksiyonu.',
+                theme: ['#261013', '#d4af37', 'ETKİNLİK']
+            },
+            {
+                id: 'mekan-1',
+                category: 'mekan',
+                label: 'Mekan',
+                title: 'Marina & Sahil Tanıtım Filmi',
+                short: 'Gün ışığında akıcı dış mekan ve çevre planları.',
+                desc: 'Marka kimliğini vurgulayan geniş açı mekan çekimleri, renk düzenleme ve sosyal medya uyumlu dikey/yatay teslimler.',
+                theme: ['#0e2026', '#f3d27a', 'MEKAN']
+            },
+            {
+                id: 'reji-2',
+                category: 'reji',
+                label: 'Reji & Canlı Yayın',
+                title: 'Altın Parçacık Marka İntrosu',
+                short: 'Sinematik açılış sekansı ve ses tasarımı.',
+                desc: 'Koyu zemin üzerinde altın ışık huzmeleri ve tipografi animasyonu ile hazırlanan kurumsal açılış paketi.',
+                theme: ['#171309', '#d4af37', 'INTRO 4K']
+            },
+            {
+                id: 'mekan-2',
+                category: 'mekan',
+                label: 'Mekan',
+                title: 'Saha Hazırlık & Ekipman Operasyonu',
+                short: 'Çekim öncesi teknik kurulum ve kontrol süreci.',
+                desc: 'Kamera, kablosuz aktarım, ses ve ışık ekipmanlarının sahada hızlı ve güvenli kurulumu.',
+                theme: ['#1b1b20', '#d4af37', 'SAHA']
+            }
+        ];
+
+        function createPosterSVG(item) {
+            const [bg, accent, tag] = item.theme;
+            return `
+                <svg viewBox="0 0 600 320" class="w-full h-48 sm:h-52 block" role="img" aria-label="${item.title}">
+                    <defs>
+                        <linearGradient id="g-${item.id}" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="${bg}"/>
+                            <stop offset="55%" stop-color="#09090b"/>
+                            <stop offset="100%" stop-color="#17140b"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="600" height="320" fill="url(#g-${item.id})"/>
+                    <circle cx="480" cy="80" r="110" fill="${accent}" fill-opacity="0.12"/>
+                    <line x1="40" y1="40" x2="120" y2="40" stroke="${accent}" stroke-width="2" stroke-opacity="0.7"/>
+                    <line x1="40" y1="40" x2="40" y2="120" stroke="${accent}" stroke-width="2" stroke-opacity="0.7"/>
+                    <line x1="560" y1="280" x2="480" y2="280" stroke="${accent}" stroke-width="2" stroke-opacity="0.7"/>
+                    <line x1="560" y1="280" x2="560" y2="200" stroke="${accent}" stroke-width="2" stroke-opacity="0.7"/>
+                    <rect x="44" y="232" width="136" height="32" rx="16" fill="rgba(0,0,0,0.6)" stroke="${accent}" stroke-opacity="0.6"/>
+                    <text x="112" y="253" text-anchor="middle" fill="${accent}" font-family="Inter, sans-serif" font-size="12" font-weight="600" letter-spacing="2">${tag}</text>
+                    <text x="300" y="168" text-anchor="middle" fill="#ffffff" fill-opacity="0.12" font-family="Cinzel, serif" font-size="48" font-weight="700" letter-spacing="8">KATRE</text>
+                </svg>
+            `;
+        }
+
+        const portfolioGrid = document.getElementById('portfolio-grid');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const modal = document.getElementById('portfolio-modal');
+
+        function openPortfolioModal(item) {
+            document.getElementById('modal-poster-wrap').innerHTML = createPosterSVG(item);
+            document.getElementById('modal-badge').textContent = item.label;
+            document.getElementById('modal-project-title').textContent = item.title;
+            document.getElementById('modal-project-desc').textContent = item.desc;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePortfolioModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('close-portfolio-modal').addEventListener('click', closePortfolioModal);
+        document.getElementById('modal-offer-btn').addEventListener('click', closePortfolioModal);
+        modal.addEventListener('click', e => { if (e.target === modal) closePortfolioModal(); });
+
+        function renderPortfolio(filter = 'all') {
+            const list = filter === 'all' ? portfolioItems : portfolioItems.filter(i => i.category === filter);
+            portfolioGrid.innerHTML = '';
+            list.forEach(item => {
+                const card = document.createElement('article');
+                card.className = 'cinematic-card rounded-2xl overflow-hidden cursor-pointer flex flex-col';
+                card.innerHTML = `
+                    ${createPosterSVG(item)}
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <span class="text-[11px] uppercase tracking-widest text-katre-gold">${item.label}</span>
+                            <h3 class="font-cinzel text-lg font-semibold text-white mt-1.5">${item.title}</h3>
+                            <p class="text-zinc-400 text-sm mt-2">${item.short}</p>
+                        </div>
+                        <div class="mt-5 pt-3 border-t border-white/10 text-xs text-katre-goldLight font-medium flex items-center justify-between">
+                            <span>Detayı Gör</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </div>
+                    </div>
+                `;
+                card.addEventListener('click', () => openPortfolioModal(item));
+                portfolioGrid.appendChild(card);
+            });
+        }
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderPortfolio(btn.dataset.filter);
+            });
+        });
+
+        // E-posta kopyalama
+        document.getElementById('copy-email-btn').addEventListener('click', () => {
+            copyToClipboard('Katreproduksiyon@gmail.com', 'E-posta adresi kopyalandı.');
+        });
+
+        // Teklif formu özet oluşturma & kopyalama
+        const offerForm = document.getElementById('offer-form');
+        const summaryBox = document.getElementById('offer-summary-box');
+        const summaryText = document.getElementById('offer-summary-text');
+        const offerWaLink = document.getElementById('offer-wa-link');
+
+        function buildOfferSummary() {
+            const name = document.getElementById('offer-name').value.trim();
+            const phone = document.getElementById('offer-phone').value.trim();
+            const type = document.getElementById('offer-type').value;
+            const msg = document.getElementById('offer-message').value.trim();
+            return [
+                'KATRE PRODUCTION - Teklif Talebi',
+                `Ad Soyad: ${name}`,
+                `Telefon: ${phone}`,
+                `Proje Türü: ${type}`,
+                `Mesaj: ${msg}`
+            ].join('\n');
+        }
+
+        offerForm.addEventListener('submit', e => {
+            e.preventDefault();
+            const summary = buildOfferSummary();
+            summaryText.textContent = summary;
+            summaryBox.classList.remove('hidden');
+            offerWaLink.href = `https://wa.me/905425994774?text=${encodeURIComponent(summary)}`;
+            copyToClipboard(summary, 'Teklif özeti oluşturuldu ve kopyalandı.');
+        });
+
+        document.getElementById('copy-summary-btn').addEventListener('click', () => {
+            copyToClipboard(summaryText.textContent, 'Teklif özeti kopyalandı.');
+        });
+
+        // Hero Parçacık Canvas
+        const canvas = document.getElementById('hero-particles');
+        const ctx = canvas.getContext('2d');
+        let dots = [];
+
+        function resizeParticles() {
+            canvas.width = canvas.parentElement.offsetWidth;
+            canvas.height = canvas.parentElement.offsetHeight;
+            dots = Array.from({ length: Math.min(Math.floor(canvas.width / 24), 52) }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: Math.random() * 1.7 + 0.5,
+                vx: (Math.random() - 0.5) * 0.3,
+                vy: (Math.random() - 0.5) * 0.3 - 0.12,
+                a: Math.random() * 0.6 + 0.15
+            }));
+        }
+
+        function drawParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            dots.forEach(d => {
+                d.x += d.vx;
+                d.y += d.vy;
+                if (d.x < 0) d.x = canvas.width;
+                if (d.x > canvas.width) d.x = 0;
+                if (d.y < 0) d.y = canvas.height;
+                if (d.y > canvas.height) d.y = 0;
+                ctx.beginPath();
+                ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(212, 175, 55, ${d.a})`;
+                ctx.fill();
+            });
+            requestAnimationFrame(drawParticles);
+        }
+
+        // Scroll Reveal
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        window.addEventListener('resize', resizeParticles);
+        window.addEventListener('DOMContentLoaded', () => {
+            renderPortfolio('all');
+            resizeParticles();
+            drawParticles();
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
